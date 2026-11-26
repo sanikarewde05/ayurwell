@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sparkles, CheckCircle2, RotateCcw, ArrowRight, ArrowLeft, Flame, Wind, Mountain, Compass, HelpCircle } from 'lucide-react';
+import { Sparkles, CheckCircle2, RotateCcw, ArrowRight, ArrowLeft, Flame, Wind, Mountain, Compass, Award } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { QUIZ_QUESTIONS } from '../data/ayurvedaData';
 import { calculateDoshaProfile } from '../utils/scoring';
@@ -25,17 +25,16 @@ export const DoshaQuiz: React.FC<DoshaQuizProps> = ({ onProfileUpdated, initialP
     if (currentStep < QUIZ_QUESTIONS.length - 1) {
       setCurrentStep(currentStep + 1);
     } else {
-      // Completed quiz!
       const answersArray = Object.values(updated);
       const result = calculateDoshaProfile(answersArray);
       setCompletedProfile(result);
       onProfileUpdated(result);
 
-      // Trigger celebration confetti
       try {
         confetti({
-          particleCount: 80,
-          spread: 70,
+          particleCount: 100,
+          spread: 80,
+          colors: ['#D4AF37', '#103522', '#C5A059', '#F3E5AB'],
           origin: { y: 0.6 }
         });
       } catch (e) {
@@ -51,80 +50,86 @@ export const DoshaQuiz: React.FC<DoshaQuizProps> = ({ onProfileUpdated, initialP
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8">
-      {/* Header */}
-      <div className="text-center max-w-2xl mx-auto mb-8">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-semibold mb-2">
-          <Compass className="w-3.5 h-3.5 text-emerald-700" />
-          <span>Classical Prakriti Pariksha (10 Parameters)</span>
+    <div className="max-w-4xl mx-auto px-4 py-10">
+      {/* Sanskrit Header Banner */}
+      <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
+        <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#103522] border border-[#C5A059]/40 text-[#F3E5AB] text-xs font-bold shadow-md">
+          <Compass className="w-3.5 h-3.5 text-[#D4AF37]" />
+          <span className="font-serif-classical">॥ प्रकृति परीक्षा ॥</span>
+          <span className="text-white/40">•</span>
+          <span>10-Point Clinical Constitutional Pariksha</span>
         </div>
-        <h2 className="font-serif-ayur text-3xl font-bold text-stone-900">
-          Discover Your Ayurvedic Constitution
+        <h2 className="font-serif-royal text-3xl sm:text-4xl font-extrabold text-[#0D2619]">
+          Discover Your Ayurvedic Prakriti
         </h2>
-        <p className="text-sm text-stone-600 mt-2">
-          According to Charaka Samhita, understanding your natural Dosha balance is the foundational cornerstone of all personalized nutrition and disease prevention.
+        <p className="text-xs sm:text-sm text-[#5C4F44] font-marcellus leading-relaxed">
+          In Ayurveda, your Prakriti is your unalterable genetic blueprint formed at conception. Uncovering your dominant Dosha reveals the exact foods, spices, and timings your body needs to thrive.
         </p>
       </div>
 
       {!completedProfile ? (
-        /* Active Quiz Stepper */
-        <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-stone-200">
-          {/* Progress Bar & Counter */}
-          <div className="flex items-center justify-between text-xs font-semibold text-stone-500 mb-2">
-            <span>Question {currentStep + 1} of {QUIZ_QUESTIONS.length}</span>
-            <span>{progressPercent}% Completed</span>
+        /* Active Quiz Card */
+        <div className="ayur-card p-6 sm:p-10 border-[#C5A059]/50 shadow-2xl relative overflow-hidden bg-white">
+          <div className="flex items-center justify-between text-xs font-bold text-[#8A641B] mb-2 font-marcellus">
+            <span>PARAMETER {currentStep + 1} OF {QUIZ_QUESTIONS.length}</span>
+            <span className="bg-[#FAF0D7] border border-[#C5A059]/40 px-3 py-0.5 rounded-full">{progressPercent}% COMPLETED</span>
           </div>
-          <div className="w-full h-2 bg-stone-100 rounded-full overflow-hidden mb-8">
+          
+          {/* Progress Bar with Gold Fill */}
+          <div className="w-full h-2.5 bg-[#FAF0D7] rounded-full overflow-hidden mb-8 border border-[#C5A059]/30">
             <div 
-              className="h-full bg-linear-to-r from-emerald-600 to-teal-600 transition-all duration-300"
+              className="h-full bg-linear-to-r from-[#B8892E] via-[#D6A848] to-[#9E7220] transition-all duration-300"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
 
-          {/* Question Card */}
           <div className="space-y-6">
-            <div className="space-y-1">
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">
+            <div className="space-y-2">
+              <span className="text-[11px] font-black uppercase tracking-widest text-[#103522] bg-[#E3EFE8] px-3 py-1 rounded-md border border-[#103522]/30">
                 {currentQ.category}
               </span>
-              <h3 className="text-xl font-bold text-stone-900 pt-2">
+              <h3 className="font-serif-royal text-xl sm:text-2xl font-bold text-[#0D2619] pt-1">
                 {currentQ.question}
               </h3>
             </div>
 
             {/* Options */}
-            <div className="grid grid-cols-1 gap-3.5">
+            <div className="grid grid-cols-1 gap-4">
               {currentQ.options.map((option, idx) => {
                 const isSelected = selectedAnswers[currentQ.id] === option.dosha;
                 const getDoshaIcon = () => {
-                  if (option.dosha === 'Vata') return <Wind className="w-4 h-4 text-amber-600" />;
-                  if (option.dosha === 'Pitta') return <Flame className="w-4 h-4 text-rose-600" />;
-                  return <Mountain className="w-4 h-4 text-emerald-600" />;
+                  if (option.dosha === 'Vata') return <Wind className="w-5 h-5 text-amber-700" />;
+                  if (option.dosha === 'Pitta') return <Flame className="w-5 h-5 text-rose-700" />;
+                  return <Mountain className="w-5 h-5 text-emerald-800" />;
                 };
 
                 return (
                   <button
                     key={idx}
                     onClick={() => handleSelectOption(option.dosha)}
-                    className={`w-full text-left p-4.5 rounded-2xl border transition-all cursor-pointer flex items-start gap-4 group ${
+                    className={`w-full text-left p-5 rounded-2xl border transition-all cursor-pointer flex items-start gap-4 group ${
                       isSelected
-                        ? 'border-emerald-600 bg-emerald-50/70 shadow-xs'
-                        : 'border-stone-200 hover:border-emerald-300 hover:bg-stone-50'
+                        ? 'border-[#B8892E] bg-[#FAF5E8] shadow-md ring-2 ring-[#C5A059]/40'
+                        : 'border-[#C5A059]/30 bg-[#FDFBF7] hover:border-[#B8892E] hover:bg-white hover:shadow-sm'
                     }`}
                   >
-                    <div className="w-8 h-8 rounded-xl bg-stone-100 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-white shadow-2xs">
+                    <div className="w-10 h-10 rounded-xl bg-white border border-[#C5A059]/30 flex items-center justify-center shrink-0 shadow-2xs group-hover:scale-105 transition-transform">
                       {getDoshaIcon()}
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center justify-between">
-                        <p className="text-sm font-semibold text-stone-900">
+                        <p className="text-sm font-bold text-[#1F1812] group-hover:text-[#103522] transition-colors">
                           {option.text}
                         </p>
-                        <span className="text-[11px] font-bold px-2 py-0.5 rounded uppercase tracking-wider bg-stone-100 text-stone-600 ml-2 shrink-0">
+                        <span className={`text-[10px] font-black px-2.5 py-0.5 rounded uppercase tracking-wider ml-2 shrink-0 border ${
+                          option.dosha === 'Vata' ? 'bg-amber-100 text-amber-900 border-amber-300' :
+                          option.dosha === 'Pitta' ? 'bg-rose-100 text-rose-900 border-rose-300' :
+                          'bg-emerald-100 text-emerald-950 border-emerald-300'
+                        }`}>
                           {option.dosha}
                         </span>
                       </div>
-                      <p className="text-xs text-stone-500 mt-1">
+                      <p className="text-xs text-[#6E5F52] mt-1 font-marcellus">
                         {option.description}
                       </p>
                     </div>
@@ -133,149 +138,149 @@ export const DoshaQuiz: React.FC<DoshaQuizProps> = ({ onProfileUpdated, initialP
               })}
             </div>
 
-            {/* Navigation back */}
-            <div className="flex items-center justify-between pt-4 border-t border-stone-100">
+            {/* Stepper Footer */}
+            <div className="flex items-center justify-between pt-4 border-t border-[#C5A059]/20">
               <button
                 disabled={currentStep === 0}
                 onClick={() => setCurrentStep(currentStep - 1)}
-                className="flex items-center gap-1.5 text-xs font-semibold text-stone-500 hover:text-stone-800 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                className="flex items-center gap-1.5 text-xs font-bold text-[#6E5F52] hover:text-[#0D2619] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer uppercase tracking-wider"
               >
                 <ArrowLeft className="w-4 h-4" />
-                <span>Previous</span>
+                <span>Previous Parameter</span>
               </button>
-              <span className="text-xs text-stone-400">
-                Select one choice to proceed
+              <span className="text-xs font-serif-classical text-[#A77A23]">
+                Select your choice to advance
               </span>
             </div>
           </div>
         </div>
       ) : (
-        /* Assessment Results Card */
-        <div className="space-y-6">
-          <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-stone-200">
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-stone-200">
-              <div>
-                <span className="text-xs font-bold text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full uppercase tracking-wider">
-                  Analysis Complete
-                </span>
-                <h3 className="font-serif-ayur text-3xl font-extrabold text-stone-900 mt-2">
-                  Dominant Prakriti: {completedProfile.primary}
-                </h3>
-                <p className="text-xs text-stone-600 mt-1">
-                  {completedProfile.elementSummary}
-                </p>
-              </div>
-
-              <button
-                onClick={handleReset}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-stone-600 bg-stone-100 hover:bg-stone-200 transition-colors cursor-pointer"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Retake Assessment</span>
-              </button>
+        /* Results Card */
+        <div className="ayur-card p-6 sm:p-10 border-[#C5A059]/60 shadow-2xl bg-white space-y-8">
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#C5A059]/30">
+            <div>
+              <span className="text-xs font-black uppercase tracking-widest text-[#0D2619] bg-linear-to-r from-[#D6A848] to-[#FAF0D7] px-3.5 py-1 rounded-full border border-[#C5A059]">
+                Prakriti Identified
+              </span>
+              <h3 className="font-serif-royal text-3xl sm:text-4xl font-extrabold text-[#0D2619] mt-2">
+                Dominant Dosha: <span className="text-gold-gradient">{completedProfile.primary}</span>
+              </h3>
+              <p className="text-xs sm:text-sm text-[#5C4F44] font-marcellus mt-1">
+                {completedProfile.elementSummary}
+              </p>
             </div>
 
-            {/* Dosha Breakdown Bars */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6">
-              {/* Vata */}
-              <div className="bg-amber-50/70 p-4 rounded-2xl border border-amber-200">
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center gap-2 font-bold text-amber-900 text-sm">
-                    <Wind className="w-4 h-4 text-amber-600" />
-                    <span>Vata (Air & Space)</span>
-                  </div>
-                  <span className="text-sm font-extrabold text-amber-900">{completedProfile.vataScore}%</span>
-                </div>
-                <div className="w-full h-2 bg-amber-100 rounded-full overflow-hidden">
-                  <div className="h-full bg-amber-500 rounded-full" style={{ width: `${completedProfile.vataScore}%` }} />
-                </div>
-                <p className="text-[11px] text-amber-800/80 mt-2">Governs movement, breath, and nervous transmission.</p>
-              </div>
+            <button
+              onClick={handleReset}
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-[#103522] bg-[#FAF0D7] hover:bg-[#F3E5AB] border border-[#C5A059]/50 transition-colors cursor-pointer"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Retake Assessment</span>
+            </button>
+          </div>
 
-              {/* Pitta */}
-              <div className="bg-rose-50/70 p-4 rounded-2xl border border-rose-200">
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center gap-2 font-bold text-rose-900 text-sm">
-                    <Flame className="w-4 h-4 text-rose-600" />
-                    <span>Pitta (Fire & Water)</span>
-                  </div>
-                  <span className="text-sm font-extrabold text-rose-900">{completedProfile.pittaScore}%</span>
+          {/* Three Royal Meters */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {/* Vata */}
+            <div className="bg-[#FAF5E8] p-5 rounded-2xl border border-amber-300/80 shadow-xs">
+              <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center gap-2 font-bold text-amber-950 text-sm">
+                  <Wind className="w-4 h-4 text-amber-700" />
+                  <span>Vata (Air & Space)</span>
                 </div>
-                <div className="w-full h-2 bg-rose-100 rounded-full overflow-hidden">
-                  <div className="h-full bg-rose-500 rounded-full" style={{ width: `${completedProfile.pittaScore}%` }} />
-                </div>
-                <p className="text-[11px] text-rose-800/80 mt-2">Governs digestion, metabolism, and body temperature.</p>
+                <span className="text-sm font-black text-amber-950">{completedProfile.vataScore}%</span>
               </div>
+              <div className="w-full h-2 bg-amber-200/60 rounded-full overflow-hidden">
+                <div className="h-full bg-amber-600 rounded-full" style={{ width: `${completedProfile.vataScore}%` }} />
+              </div>
+              <p className="text-[11px] text-amber-900/80 mt-2 font-marcellus">Governs sensory impulses, respiration, and nervous transmission.</p>
+            </div>
 
-              {/* Kapha */}
-              <div className="bg-emerald-50/70 p-4 rounded-2xl border border-emerald-200">
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center gap-2 font-bold text-emerald-900 text-sm">
-                    <Mountain className="w-4 h-4 text-emerald-600" />
-                    <span>Kapha (Earth & Water)</span>
+            {/* Pitta */}
+            <div className="bg-[#FDF2F0] p-5 rounded-2xl border border-rose-300/80 shadow-xs">
+              <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center gap-2 font-bold text-rose-950 text-sm">
+                  <Flame className="w-4 h-4 text-rose-700" />
+                  <span>Pitta (Fire & Water)</span>
+                </div>
+                <span className="text-sm font-black text-rose-950">{completedProfile.pittaScore}%</span>
+              </div>
+              <div className="w-full h-2 bg-rose-200/60 rounded-full overflow-hidden">
+                <div className="h-full bg-rose-600 rounded-full" style={{ width: `${completedProfile.pittaScore}%` }} />
+              </div>
+              <p className="text-[11px] text-rose-900/80 mt-2 font-marcellus">Governs digestive enzymatic fire, vision, and metabolic transformation.</p>
+            </div>
+
+            {/* Kapha */}
+            <div className="bg-[#F0F7F3] p-5 rounded-2xl border border-emerald-300/80 shadow-xs">
+              <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center gap-2 font-bold text-emerald-950 text-sm">
+                  <Mountain className="w-4 h-4 text-emerald-800" />
+                  <span>Kapha (Earth & Water)</span>
+                </div>
+                <span className="text-sm font-black text-emerald-950">{completedProfile.kaphaScore}%</span>
+              </div>
+              <div className="w-full h-2 bg-emerald-200/60 rounded-full overflow-hidden">
+                <div className="h-full bg-emerald-700 rounded-full" style={{ width: `${completedProfile.kaphaScore}%` }} />
+              </div>
+              <p className="text-[11px] text-emerald-900/80 mt-2 font-marcellus">Governs skeletal stability, joint lubrication, and cellular immunity.</p>
+            </div>
+          </div>
+
+          {/* Deep Recommendations */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Tastes */}
+            <div className="border border-[#C5A059]/40 rounded-2xl p-5 bg-[#FAF8F5] space-y-3">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#0D2619] font-serif-classical flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-[#D4AF37]" />
+                <span>Shad Rasa (Taste) Guidelines</span>
+              </h4>
+              
+              <div className="space-y-3">
+                <div>
+                  <span className="text-xs font-bold text-emerald-900 flex items-center gap-1.5 mb-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
+                    <span>Beneficial Tastes to Favor:</span>
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {completedProfile.favoredTastes.map((taste, idx) => (
+                      <span key={idx} className="bg-emerald-100 text-emerald-950 text-xs px-3 py-1 rounded-lg font-bold border border-emerald-300">
+                        {taste}
+                      </span>
+                    ))}
                   </div>
-                  <span className="text-sm font-extrabold text-emerald-900">{completedProfile.kaphaScore}%</span>
                 </div>
-                <div className="w-full h-2 bg-emerald-100 rounded-full overflow-hidden">
-                  <div className="h-full bg-emerald-600 rounded-full" style={{ width: `${completedProfile.kaphaScore}%` }} />
+
+                <div className="pt-2">
+                  <span className="text-xs font-bold text-rose-900 flex items-center gap-1.5 mb-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-rose-700" />
+                    <span>Contraindicated Tastes to Minimize:</span>
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {completedProfile.avoidTastes.map((taste, idx) => (
+                      <span key={idx} className="bg-rose-100 text-rose-950 text-xs px-3 py-1 rounded-lg font-bold border border-rose-300">
+                        {taste}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <p className="text-[11px] text-emerald-800/80 mt-2">Governs structure, lubrication, and immune resilience.</p>
               </div>
             </div>
 
-            {/* Core Recommendations & Guidelines */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
-              {/* Tastes to favor vs avoid */}
-              <div className="border border-stone-200 rounded-2xl p-4.5 bg-stone-50/60 space-y-3">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-stone-700">
-                  Ayurvedic Taste (Rasa) Recommendations
-                </h4>
-                
-                <div className="space-y-2">
-                  <div>
-                    <span className="text-xs font-semibold text-emerald-800 flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                      <span>Favored Tastes:</span>
-                    </span>
-                    <div className="flex flex-wrap gap-1.5 mt-1">
-                      {completedProfile.favoredTastes.map((taste, idx) => (
-                        <span key={idx} className="bg-emerald-100 text-emerald-800 text-xs px-2.5 py-0.5 rounded-md font-medium">
-                          {taste}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="pt-2">
-                    <span className="text-xs font-semibold text-rose-800 flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-rose-600" />
-                      <span>Tastes to Minimize:</span>
-                    </span>
-                    <div className="flex flex-wrap gap-1.5 mt-1">
-                      {completedProfile.avoidTastes.map((taste, idx) => (
-                        <span key={idx} className="bg-rose-100 text-rose-800 text-xs px-2.5 py-0.5 rounded-md font-medium">
-                          {taste}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Practical Lifestyle Guidelines */}
-              <div className="border border-stone-200 rounded-2xl p-4.5 bg-stone-50/60 space-y-3">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-stone-700">
-                  Daily Dinacharya Recommendations
-                </h4>
-                <ul className="space-y-2">
-                  {completedProfile.recommendations.map((rec, idx) => (
-                    <li key={idx} className="flex items-start gap-2 text-xs text-stone-700 leading-relaxed">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                      <span>{rec}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            {/* Daily Dinacharya Habits */}
+            <div className="border border-[#C5A059]/40 rounded-2xl p-5 bg-[#FAF8F5] space-y-3">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#0D2619] font-serif-classical flex items-center gap-2">
+                <Award className="w-4 h-4 text-[#D4AF37]" />
+                <span>Prescribed Daily Dinacharya Routine</span>
+              </h4>
+              <ul className="space-y-2">
+                {completedProfile.recommendations.map((rec, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5 text-xs text-[#3E342B] font-medium leading-relaxed">
+                    <span className="text-[#B8892E] font-black text-sm">✦</span>
+                    <span>{rec}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>

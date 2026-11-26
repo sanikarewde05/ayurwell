@@ -2,48 +2,144 @@
 
 @layer base {
   body {
-    background-color: #FAF8F5;
-    color: #292524;
+    background-color: #F8F4EC;
+    color: #26211C;
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-image: 
+      radial-gradient(at 15% 15%, rgba(197, 160, 89, 0.08) 0px, transparent 50%),
+      radial-gradient(at 85% 85%, rgba(16, 53, 34, 0.06) 0px, transparent 50%);
+    background-attachment: fixed;
   }
 }
 
-.font-serif-ayur {
+.font-serif-royal {
+  font-family: 'Cinzel Decorative', 'Cinzel', serif;
+}
+
+.font-serif-classical {
   font-family: 'Cinzel', serif;
 }
 
-/* Custom subtle scrollbars */
+.font-marcellus {
+  font-family: 'Marcellus', serif;
+}
+
+/* Metallic Gold Text Gradient */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #A77A23 0%, #E6C678 40%, #B8892E 70%, #F5E5B8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gold-light {
+  background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA771C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-emerald-deep {
+  background: linear-gradient(135deg, #092215 0%, #16462D 60%, #2A6E49 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Luxury Ayurvedic Card Styles */
+.ayur-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(197, 160, 89, 0.35);
+  box-shadow: 0 4px 20px -2px rgba(16, 53, 34, 0.06), 0 2px 6px -1px rgba(197, 160, 89, 0.08);
+  border-radius: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.ayur-card:hover {
+  border-color: rgba(197, 160, 89, 0.7);
+  box-shadow: 0 12px 30px -4px rgba(16, 53, 34, 0.12), 0 4px 12px -2px rgba(197, 160, 89, 0.16);
+  transform: translateY(-2px);
+}
+
+.ayur-card-royal {
+  background: linear-gradient(145deg, #0c2919 0%, #07190f 100%);
+  border: 1px solid rgba(229, 197, 131, 0.35);
+  box-shadow: 0 10px 30px -5px rgba(5, 20, 12, 0.4), 0 0 20px rgba(197, 160, 89, 0.15);
+  border-radius: 1.5rem;
+  color: #F8F4EC;
+}
+
+/* Gold Button with subtle shimmer */
+.btn-gold {
+  background: linear-gradient(135deg, #B8892E 0%, #D6A848 50%, #9E7220 100%);
+  color: #1A1305;
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(184, 137, 46, 0.35);
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold:hover {
+  background: linear-gradient(135deg, #C99736 0%, #E5B854 50%, #B08027 100%);
+  box-shadow: 0 6px 22px rgba(184, 137, 46, 0.5);
+  transform: translateY(-1px);
+}
+
+/* Forest Green Button */
+.btn-forest {
+  background: linear-gradient(135deg, #103822 0%, #1A5434 50%, #0D2C1B 100%);
+  border: 1px solid rgba(197, 160, 89, 0.3);
+  color: #FBF8F1;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(16, 56, 34, 0.25);
+  transition: all 0.25s ease;
+}
+
+.btn-forest:hover {
+  background: linear-gradient(135deg, #15452B 0%, #20633E 50%, #103822 100%);
+  box-shadow: 0 6px 20px rgba(16, 56, 34, 0.35);
+  border-color: rgba(229, 197, 131, 0.6);
+  transform: translateY(-1px);
+}
+
+/* Subtle Indian Mandala Backdrop */
+.bg-mandala {
+  background-image: radial-gradient(circle at center, rgba(197, 160, 89, 0.12) 0%, transparent 70%);
+}
+
+/* Custom Scrollbars in Gold & Forest */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1ede4;
+  background: #F3EBDD;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
+  background: #C5A059;
+  border-radius: 5px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #9E7B35;
 }
 
-/* Glassmorphism helpers */
-.glass-card {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
+/* Ornate corner flourishes */
+.ornate-border {
+  position: relative;
 }
-
-.glass-emerald {
-  background: rgba(240, 253, 244, 0.8);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(187, 247, 208, 0.7);
+.ornate-border::before {
+  content: '✦';
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  color: #C5A059;
+  font-size: 10px;
+  opacity: 0.6;
 }
-
-.glass-amber {
-  background: rgba(254, 252, 232, 0.85);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(254, 240, 138, 0.7);
+.ornate-border::after {
+  content: '✦';
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  color: #C5A059;
+  font-size: 10px;
+  opacity: 0.6;
 }
